@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1a0005, #4d0011);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+}
+
+/* Background floating container */
+#animation-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Heart Container & Pulsing Animation */
+.heart-container {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    z-index: 5;
+    animation: heartBeat 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
+}
+
+/* 15-cell grid layout forming the heart structure */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    /* Clips the square grid blocks neatly into a classic heart shape */
+    clip-path: polygon(
+        50% 15%, 65% 0%, 85% 0%, 100% 15%, 100% 40%, 
+        50% 95%, 0% 40%, 0% 15%, 15% 0%, 35% 0%
+    );
+}
+
+.photo-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.9) contrast(1.1);
+    transition: transform 0.3s ease;
+}
+
+.photo-cell img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.1);
+}
+
+/* Center Text styling overlay */
+.center-text {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+.center-text h2 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+}
+
+/* Floating Heart Styling */
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: riseUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Audio Player Interface Button */
+.music-player {
+    position: absolute;
+    bottom: 30px;
+    z-index: 10;
+}
+
+#play-btn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+    transition: all 0.3s ease;
+}
+
+#play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+}
+
